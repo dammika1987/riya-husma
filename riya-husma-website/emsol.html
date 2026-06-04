@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>රිය හුස්ම | EMSOL නිෂ්පාදන</title>
+    <meta name="description" content="රිය හුස්ම - EMSOL ඉන්ධන ආකලන. Fuel System Cleaner සහ Fuel Economizer. WhatsApp ඔස්සේ ඇණවුම් කරන්න. Island wide delivery.">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700;900&family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        :root {
+            --green: #1a7a3c;
+            --green-light: #2da854;
+            --green-pale: #e8f5ee;
+            --blue: #1565c0;
+            --blue-light: #1e88e5;
+            --blue-pale: #e3f0fc;
+            --gold: #f59e0b;
+            --dark: #0f172a;
+            --dark2: #1e293b;
+            --white: #ffffff;
+            --gray: #f4f7f5;
+            --text: #f8fafc;
+            --text-light: #94a3b8;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== STICKY WHATSAPP ===== */
+        .sticky-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(37,211,102,0.4);
+            z-index: 999;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+        .sticky-wa:hover { transform: scale(1.1); }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+        }
+
+        /* ===== HEADER / NAV ===== */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+            text-decoration: none;
+        }
+        .logo-main {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+        .logo-sub {
+            font-size: 0.65rem;
+            color: var(--green-light);
+            letter-spacing: 1.5px;
+            font-weight: 300;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--green-light); }
+        .nav-links a.emsol-active {
+            color: var(--green-light);
+            font-weight: 700;
+            border-bottom: 2px solid var(--green-light);
+            padding-bottom: 2px;
+        }
+        .nav-cta {
+            background: var(--green-light);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-cta:hover { background: var(--gold); transform: translateY(-2px); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 1100;
+        }
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--white);
+            transition: 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 50%, #0a3d1f 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(45,168,84,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%; left: -10%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(21,101,192,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 5% 40px;
+            position: relative;
+            z-index: 5;
+        }
+        .hero-badge {
+            background: rgba(45,168,84,0.15);
+            border: 1px solid rgba(45,168,84,0.3);
+            color: var(--green-light);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            animation: fadeDown 0.8s ease;
+            backdrop-filter: blur(5px);
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 20px;
+            animation: fadeDown 1s ease 0.2s both;
+            font-weight: 900;
+        }
+        .hero h1 span { color: var(--green-light); }
+        .hero p {
+            color: rgba(255,255,255,0.8);
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            animation: fadeDown 1s ease 0.4s both;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeDown 1s ease 0.6s both;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green-light), var(--green));
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 24px rgba(45,168,84,0.25);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(45,168,84,0.4); }
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border: 1.5px solid rgba(255,255,255,0.2);
+            transition: var(--transition);
+        }
+        .btn-secondary:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+        /* TRUST STRIP */
+        .trust-strip {
+            background: rgba(255,255,255,0.03);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: center;
+            gap: clamp(20px, 4vw, 60px);
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 5;
+            backdrop-filter: blur(10px);
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .trust-icon { font-size: 1.2rem; }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 90px 5%; max-width: 1400px; margin: 0 auto; }
+        .section-label {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--green-light);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: var(--white);
+            margin-bottom: 16px;
+            line-height: 1.3;
+            text-align: center;
+            font-weight: 800;
+        }
+        .section-title span { color: var(--green-light); }
+        .section-desc {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            max-width: 650px;
+            line-height: 1.7;
+            margin: 0 auto 50px;
+            text-align: center;
+        }
+
+        /* ===== WHY SECTION ===== */
+        .why-section { background: var(--dark); }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .benefit-card {
+            background: var(--dark2);
+            border-radius: 16px;
+            padding: 32px 28px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: var(--green-light);
+            border-radius: 4px 0 0 4px;
+        }
+        .benefit-card:hover { border-color: rgba(45,168,84,0.3); transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+        .benefit-icon { font-size: 2.5rem; margin-bottom: 18px; }
+        .benefit-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; color: var(--white); }
+        .benefit-card p { font-size: 0.95rem; color: var(--text-light); line-height: 1.6; }
+
+        /* ===== PRODUCTS ===== */
+        .products-section { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.05); }
+        .products-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .tab-btn {
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: var(--dark2);
+            cursor: pointer;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--text-light);
+        }
+        .tab-btn.active-green { background: var(--green); border-color: var(--green); color: white; box-shadow: 0 4px 15px rgba(26,122,60,0.4); }
+        .tab-btn.active-blue { background: var(--blue); border-color: var(--blue); color: white; box-shadow: 0 4px 15px rgba(21,101,192,0.4); }
+        .tab-btn:hover:not(.active-green):not(.active-blue) { background: rgba(255,255,255,0.05); color: var(--white); }
+
+        .product-panel { display: none; animation: fadeIn 0.5s ease; }
+        .product-panel.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+
+        .product-card {
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .product-card.green { background: rgba(26,122,60,0.05); border: 1px solid rgba(45,168,84,0.15); }
+        .product-card.blue { background: rgba(21,101,192,0.05); border: 1px solid rgba(21,101,192,0.15); }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .product-card.popular::before {
+            content: '🔥 Best Seller';
+            position: absolute;
+            top: -14px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(245,158,11,0.3);
+        }
+        .product-bottle { margin-bottom: 20px; }
+        .product-bottle img {
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.4));
+            transition: transform 0.4s ease;
+        }
+        .bottle-9ml  { height: 75px; }
+        .bottle-20ml { height: 95px; }
+        .bottle-40ml { height: 115px; }
+        .bottle-100ml{ height: 140px; }
+        .product-card:hover .product-bottle img { transform: scale(1.08) translateY(-5px); }
+        .product-size { font-size: 1.25rem; font-weight: 800; color: var(--white); margin-bottom: 6px; }
+        .product-use { font-size: 0.9rem; color: var(--text-light); margin-bottom: 20px; line-height: 1.5; }
+        .product-price { font-size: 1.8rem; font-weight: 900; color: var(--green-light); }
+        .product-card.blue .product-price { color: var(--blue-light); }
+        .price-label { font-size: 0.8rem; color: var(--text-light); font-weight: 500; }
+        .product-order-btn {
+            display: block;
+            margin-top: 20px;
+            background: rgba(45,168,84,0.1);
+            color: var(--green-light);
+            border: 1px solid var(--green-light);
+            padding: 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        .product-card.blue .product-order-btn {
+            background: rgba(21,101,192,0.1);
+            color: var(--blue-light);
+            border-color: var(--blue-light);
+        }
+        .product-card.green:hover .product-order-btn { background: var(--green-light); color: white; }
+        .product-card.blue:hover .product-order-btn { background: var(--blue-light); color: white; }
+
+        /* ===== HOW TO USE ===== */
+        .how-section {
+            background: linear-gradient(135deg, var(--dark2) 0%, var(--dark) 100%);
+            border-radius: 30px;
+            margin: 40px auto;
+            padding: 80px 5%;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+        .step-card {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .step-card:hover { background: rgba(255,255,255,0.03); transform: translateY(-5px); }
+        .step-num {
+            width: 50px; height: 50px;
+            background: rgba(45,168,84,0.15);
+            border: 1px solid rgba(45,168,84,0.3);
+            color: var(--green-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.3rem;
+            margin: 0 auto 20px;
+        }
+        .step-card h3 { font-size: 1.1rem; margin-bottom: 12px; color: var(--white); font-weight: 700; }
+        .step-card p { font-size: 0.95rem; color: var(--text-light); line-height: 1.6; }
+
+        /* ===== PROOF / REVIEWS ===== */
+        .proof-section { background: var(--dark); }
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .proof-card {
+            background: var(--dark2);
+            border-radius: 16px;
+            padding: 35px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+        .proof-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px; right: 25px;
+            font-size: 4rem;
+            color: rgba(255,255,255,0.03);
+            font-family: serif;
+            line-height: 1;
+        }
+        .proof-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+        .stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 16px; letter-spacing: 2px; }
+        .proof-text { font-size: 1rem; line-height: 1.7; color: var(--white); margin-bottom: 24px; font-style: italic; }
+        .proof-author { display: flex; align-items: center; gap: 12px; }
+        .author-avatar {
+            width: 45px; height: 45px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+        }
+        .author-name { font-weight: 700; font-size: 0.95rem; color: var(--white); }
+        .author-detail { font-size: 0.85rem; color: var(--text-light); }
+
+        /* ===== APPROVALS ===== */
+        #approvals {
+            background: linear-gradient(135deg, var(--dark2), var(--dark));
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .card-grid {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .approval-card {
+            text-align: center;
+            background: rgba(255,255,255,0.04);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.07);
+            transition: var(--transition);
+        }
+        .approval-card:hover { background: rgba(255,255,255,0.06); transform: translateY(-4px); border-color: rgba(45,168,84,0.25); }
+        .approval-card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            object-fit: cover;
+            max-height: 220px;
+        }
+        .approval-card h4 { color: white; margin-bottom: 10px; font-size: 1.05rem; font-weight: 700; }
+        .approval-card p { color: rgba(255,255,255,0.65); font-size: 0.9rem; line-height: 1.6; }
+
+        /* ===== ORDER CTA ===== */
+        .order-section { padding: 100px 5%; }
+        .order-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--dark2) 0%, #0a3d1f 100%);
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            border: 1px solid rgba(45,168,84,0.2);
+        }
+        .order-box::before {
+            content: '';
+            position: absolute;
+            top: -40%; right: -20%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(45,168,84,0.15) 0%, transparent 70%);
+        }
+        .order-box h2 { color: white; font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 16px; position: relative; font-weight: 800; }
+        .order-box p { color: rgba(255,255,255,0.8); font-size: 1.05rem; line-height: 1.7; margin-bottom: 35px; position: relative; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .order-steps-mini {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+            position: relative;
+        }
+        .mini-step {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(5px);
+        }
+        .mini-step span {
+            background: var(--green-light);
+            color: white;
+            width: 22px; height: 22px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 0.75rem;
+        }
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: #25D366;
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.15rem;
+            transition: var(--transition);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(37,211,102,0.3);
+        }
+        .whatsapp-btn:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 15px 40px rgba(37,211,102,0.4); }
+        .whatsapp-icon { font-size: 1.6rem; }
+        .delivery-note { margin-top: 25px; color: rgba(255,255,255,0.6); font-size: 0.9rem; position: relative; }
+
+        /* ===== BACK LINK ===== */
+        .back-link-bar {
+            background: rgba(45,168,84,0.08);
+            border-bottom: 1px solid rgba(45,168,84,0.15);
+            padding: 10px 5%;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .back-link-bar a {
+            color: var(--green-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .back-link-bar a:hover { color: white; }
+        .back-link-bar span { color: var(--text-light); font-size: 0.85rem; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #050a0f;
+            color: rgba(255,255,255,0.6);
+            padding: 60px 5% 24px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .footer-col h4 { color: white; font-size: 1.1rem; margin-bottom: 20px; font-weight: 700; }
+        .footer-col p, .footer-col a {
+            font-size: 0.95rem;
+            line-height: 2;
+            color: var(--text-light);
+            text-decoration: none;
+            display: block;
+            transition: var(--transition);
+        }
+        .footer-col a:hover { color: var(--green-light); padding-left: 5px; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.9rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0; right: -100%;
+                height: 100vh; width: 250px;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 80px 30px;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+            }
+            .nav-links.active { right: 0; }
+            .hamburger { display: flex; }
+            .nav-cta { display: none; }
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+        }
+        @media (max-width: 600px) {
+            .order-box { padding: 40px 20px; }
+            section { padding: 50px 16px; }
+            .hero h1 { font-size: 2.2rem; }
+            .sticky-wa { width: 55px; height: 55px; font-size: 1.5rem; bottom: 20px; right: 20px; }
+            .trust-strip {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                padding: 15px 5%;
+            }
+            .trust-item {
+                font-size: 0.85rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .logo-main {
+                font-size: 1.8rem;
+            }
+            .logo-sub {
+                font-size: 0.55rem;
+                letter-spacing: 1px;
+            }
+            .hero-badge {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero p {
+                font-size: 0.95rem;
+                margin-bottom: 25px;
+            }
+            .btn-primary, .btn-secondary {
+                padding: 12px 24px;
+                font-size: 0.95rem;
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+            .hero-btns {
+                width: 100%;
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- STICKY WHATSAPP -->
+<a href="https://wa.me/94722516924?text=🟢%20*EMSOL%20ඇණවුම*%0A%0Aහෙලෝ!%20EMSOL%20product%20order%20කිරීමට%20අවශ්‍යයි." target="_blank" class="sticky-wa" aria-label="WhatsApp Order">💬</a>
+
+<!-- HEADER -->
+<header id="site-header">
+    <nav>
+        <a href="index.html" class="logo">
+            <span class="logo-main">රිය හුස්ම</span>
+            <span class="logo-sub">EMSOL AUTHORIZED DEALER</span>
+        </a>
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html">🏠 මුල් පිටුව</a></li>
+            <li><a href="#why">ඇයි EMSOL?</a></li>
+            <li><a href="#products">නිෂ්පාදන</a></li>
+            <li><a href="#how">භාවිතය</a></li>
+            <li><a href="#reviews">ප්‍රතිචාර</a></li>
+            <li><a href="index.html#spare-parts">🔧 Spare Parts</a></li>
+        </ul>
+        <a href="https://wa.me/94722516924?text=🟢%20*EMSOL%20ඇණවුම*%0A%0Aහෙලෝ!%20EMSOL%20order%20කිරීමට%20අවශ්‍යයි." target="_blank" class="nav-cta" id="nav-wa-btn">📞 ඇණවුම් කරන්න</a>
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-badge">✅ ලංකාවේ ITI සහ AA Ceylon certified</div>
+        <h1>ඔබේ රියේ <span>ශක්තිය</span><br>නැවත ලබා දෙමු</h1>
+        <p>EMSOL ඉන්ධන additive — black smoke නැති කරයි, fuel economy වැඩි කරයි, engine clean කරයි. Island wide delivery.</p>
+        <div class="hero-btns">
+            <a href="#products" class="btn-primary">🛒 Products &amp; Prices බලන්න</a>
+            <a href="#how" class="btn-secondary">📖 Use කරන්නේ කොහොමද?</a>
+        </div>
+    </div>
+    <div class="trust-strip">
+        <div class="trust-item"><span class="trust-icon">🏢</span> Eminent International Authorized</div>
+        <div class="trust-item"><span class="trust-icon">🚚</span> Island Wide Delivery</div>
+        <div class="trust-item"><span class="trust-icon">💯</span> 100% Genuine Products</div>
+        <div class="trust-item"><span class="trust-icon">📞</span> WhatsApp Order</div>
+    </div>
+</section>
+
+<!-- WHY -->
+<section class="why-section" id="why">
+    <div class="section-label">ඇයි EMSOL?</div>
+    <div class="section-title">ඔබේ රියට <span>ඇත්තටම</span> මොකද වෙන්නේ?</div>
+    <div class="section-desc">EMSOL use කළාම ඔබට feel වෙන වෙනස්කම් 4ක්:</div>
+    <div class="benefits-grid">
+        <div class="benefit-card">
+            <div class="benefit-icon">💨</div>
+            <h3>Black Smoke නැති වෙයි</h3>
+            <p>Emission test pass කරන්න අමාරුද? EMSOL-FSC engine carbon deposits clean කරලා black smoke සම්පූර්ණයෙන් නතර කරයි.</p>
+        </div>
+        <div class="benefit-card">
+            <div class="benefit-icon">⛽</div>
+            <h3>Fuel 10-30% ඉතිරි වෙයි</h3>
+            <p>EMSOL-FE combustion efficiency වැඩි කරලා fuel consumption සැලකිය යුතු ලෙස අඩු කරයි. ඒ saving month end දැනේ.</p>
+        </div>
+        <div class="benefit-card">
+            <div class="benefit-icon">🔧</div>
+            <h3>Engine Power වැඩි වෙයි</h3>
+            <p>Injectors clean වුණාම fuel atomization හොඳ වෙලා engine response ඉක්මන් වෙයි. Acceleration feel වෙනස් වෙයි.</p>
+        </div>
+        <div class="benefit-card">
+            <div class="benefit-icon">🛡️</div>
+            <h3>Engine දිගු කාලයක් ඔරොත්තු දෙයි</h3>
+            <p>Regular use කළාම fuel system components protect වෙලා costly repairs avoid කරන්නට හේල්ව ලැබෙයි.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+    <div class="section-label">Products &amp; Prices</div>
+    <div class="section-title">ඔබේ රිය ගනන් <span>Product</span> select කරන්න</div>
+    <div class="section-desc">Diesel, Petrol, Kerosene — සියලු ඉන්ධන වලට compatible. Genuine Eminent International products.</div>
+
+    <div class="products-tabs">
+        <button class="tab-btn active-green" onclick="showTab('fsc')" id="tab-btn-fsc">🟢 EMSOL-FSC (Fuel System Cleaner)</button>
+        <button class="tab-btn" onclick="showTab('fe')" id="tab-btn-fe">🔵 EMSOL-FE (Fuel Economizer)</button>
+    </div>
+
+    <!-- FSC Panel -->
+    <div class="product-panel active" id="tab-fsc">
+        <div class="product-card green">
+            <div class="product-bottle">
+                <img src="assets/images/emsol/EMSOL-TAG-300x261.png" alt="EMSOL FSC 9ml" class="bottle-9ml" />
+            </div>
+            <div class="product-size">FSC · 9ml</div>
+            <div class="product-use">Small vehicle 1 tank<br>(~40L ඉන්ධන වලට)</div>
+            <div class="product-price">රු. 200<span class="price-label">/pkt</span></div>
+            <a href="https://wa.me/94722516924?text=🟢%20*EMSOL%20ඇණවුම*%0A%0Aනිෂ්පාදනය%3A%20EMSOL-FSC%20(Fuel%20System%20Cleaner)%0Aප්‍රමාණය%3A%209ml%0Aමිල%3A%20රු.200%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="product-order-btn" id="fsc-order-9ml">WhatsApp Order කරන්න</a>
+        </div>
+        <div class="product-card green popular">
+            <div class="product-bottle">
+                <img src="assets/images/emsol/EMSOL-TAG-300x261.png" alt="EMSOL FSC 20ml" class="bottle-20ml" />
+            </div>
+            <div class="product-size">FSC · 20ml</div>
+            <div class="product-use">Medium vehicle<br>(~80-100L ඉන්ධන වලට)</div>
+            <div class="product-price">රු. 350<span class="price-label">/pkt</span></div>
+            <a href="https://wa.me/94722516924?text=🟢%20*EMSOL%20ඇණවුම*%0A%0Aනිෂ්පාදනය%3A%20EMSOL-FSC%20(Fuel%20System%20Cleaner)%0Aප්‍රමාණය%3A%2020ml%0Aමිල%3A%20රු.350%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="product-order-btn" id="fsc-order-20ml">WhatsApp Order කරන්න</a>
+        </div>
+        <div class="product-card green">
+            <div class="product-bottle">
+                <img src="assets/images/emsol/EMSOL-TAG-300x261.png" alt="EMSOL FSC 40ml" class="bottle-40ml" />
+            </div>
+            <div class="product-size">FSC · 40ml</div>
+            <div class="product-use">Large vehicle / bus<br>(~200L ඉන්ධන වලට)</div>
+            <div class="product-price">රු. 600<span class="price-label">/pkt</span></div>
+            <a href="https://wa.me/94722516924?text=🟢%20*EMSOL%20ඇණවුම*%0A%0Aනිෂ්පාදනය%3A%20EMSOL-FSC%20(Fuel%20System%20Cleaner)%0Aප්‍රමාණය%3A%2040ml%0Aමිල%3A%20රු.600%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="product-order-btn" id="fsc-order-40ml">WhatsApp Order කරන්න</a>
+        </div>
+        <div class="product-card green">
+            <div class="product-bottle">
+                <img src="assets/images/emsol/EMSOL-TAG-300x261.png" alt="EMSOL FSC 100ml" class="bottle-100ml" />
+            </div>
+            <div class="product-size">FSC · 100ml</div>
+            <div class="product-use">Fleet / bulk use<br>(~500L ඉන්ධන වලට)</div>
+            <div class="product-price">රු. 1,200<span class="price-label">/bottle</span></div>
+            <a href="https://wa.me/94722516924?text=🟢%20*EMSOL%20ඇණවුම*%0A%0Aනිෂ්පාදනය%3A%20EMSOL-FSC%20(Fuel%20System%20Cleaner)%0Aප්‍රමාණය%3A%20100ml%0Aමිල%3A%20රු.1200%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="product-order-btn" id="fsc-order-100ml">WhatsApp Order කරන්න</a>
+        </div>
+    </div>
+
+    <!-- FE Panel -->
+    <div class="product-panel" id="tab-fe">
+        <div class="product-card blue">
+            <div class="product-bottle">
+                <img src="assets/images/emsol/blue-300x257.png" alt="EMSOL FE 9ml" class="bottle-9ml" />
+            </div>
+            <div class="product-size">FE · 9ml</div>
+            <div class="product-use">Small vehicle 1 tank<br>සෑම fuel fill කිරීමකදී</div>
+            <div class="product-price">රු. 120<span class="price-label">/pkt</span></div>
+            <a href="https://wa.me/94722516924?text=🔵%20*EMSOL%20ඇණවුම*%0A%0Aනිෂ්පාදනය%3A%20EMSOL-FE%20(Fuel%20Economizer)%0Aප්‍රමාණය%3A%209ml%0Aමිල%3A%20රු.120%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="product-order-btn" id="fe-order-9ml">WhatsApp Order කරන්න</a>
+        </div>
+        <div class="product-card blue popular">
+            <div class="product-bottle">
+                <img src="assets/images/emsol/blue-300x257.png" alt="EMSOL FE 20ml" class="bottle-20ml" />
+            </div>
+            <div class="product-size">FE · 20ml</div>
+            <div class="product-use">Medium vehicle<br>සෑම fuel fill කිරීමකදී</div>
+            <div class="product-price">රු. 200<span class="price-label">/pkt</span></div>
+            <a href="https://wa.me/94722516924?text=🔵%20*EMSOL%20ඇණවුම*%0A%0Aනිෂ්පාදනය%3A%20EMSOL-FE%20(Fuel%20Economizer)%0Aප්‍රමාණය%3A%2020ml%0Aමිල%3A%20රු.200%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="product-order-btn" id="fe-order-20ml">WhatsApp Order කරන්න</a>
+        </div>
+        <div class="product-card blue">
+            <div class="product-bottle">
+                <img src="assets/images/emsol/blue-300x257.png" alt="EMSOL FE 40ml" class="bottle-40ml" />
+            </div>
+            <div class="product-size">FE · 40ml</div>
+            <div class="product-use">Large vehicle<br>සෑම fuel fill කිරීමකදී</div>
+            <div class="product-price">රු. 400<span class="price-label">/pkt</span></div>
+            <a href="https://wa.me/94722516924?text=🔵%20*EMSOL%20ඇණවුම*%0A%0Aනිෂ්පාදනය%3A%20EMSOL-FE%20(Fuel%20Economizer)%0Aප්‍රමාණය%3A%2040ml%0Aමිල%3A%20රු.400%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="product-order-btn" id="fe-order-40ml">WhatsApp Order කරන්න</a>
+        </div>
+        <div class="product-card blue">
+            <div class="product-bottle">
+                <img src="assets/images/emsol/blue-300x257.png" alt="EMSOL FE 100ml" class="bottle-100ml" />
+            </div>
+            <div class="product-size">FE · 100ml</div>
+            <div class="product-use">Fleet / bulk use<br>1ml per 1L ratio</div>
+            <div class="product-price">රු. 900<span class="price-label">/bottle</span></div>
+            <a href="https://wa.me/94722516924?text=🔵%20*EMSOL%20ඇණවුම*%0A%0Aනිෂ්පාදනය%3A%20EMSOL-FE%20(Fuel%20Economizer)%0Aප්‍රමාණය%3A%20100ml%0Aමිල%3A%20රු.900%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="product-order-btn" id="fe-order-100ml">WhatsApp Order කරන්න</a>
+        </div>
+    </div>
+</section>
+
+<!-- HOW TO USE -->
+<section class="how-section" id="how">
+    <div class="section-label">Use කරන්නේ කොහොමද?</div>
+    <div class="section-title" style="color:white;">Simple Steps <span style="color:#2da854">4ක්</span></div>
+    <div class="steps-grid" style="margin-top:36px;">
+        <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>ඔබේ vehicle size select කරන්න</h3>
+            <p>Small car, van, bus — ඒ ඒ size ට ගැලපෙන ml size order කරන්න</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Fuel tank open කරන්න</h3>
+            <p>Fuel fill කිරීමට පෙර EMSOL packet ටික tank ට වත් කරන්න</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Fuel fill කරන්න</h3>
+            <p>ඊට පස්සේ normal ලෙස fuel fill කරන්න — mixing automatically වෙයි</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Drive කරන්න!</h3>
+            <p>First fill කිරීමෙන් ම difference feel වෙයි. Regular use කරන්නේ නම් results ලොකු වෙයි.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROOF / REVIEWS -->
+<section class="proof-section" id="reviews">
+    <div class="section-label">Customers කියන්නේ</div>
+    <div class="section-title">Real <span>Experience</span></div>
+    <div class="proof-grid" style="margin-top:36px;">
+        <div class="proof-card">
+            <div class="stars">★★★★★</div>
+            <p class="proof-text">"Bus vehicle එකට FSC 40ml use කළා. 2 weeks ඇතුළේ black smoke සම්පූර්ණයෙන් නතර වුණා. Emission test pass වුණා!"</p>
+            <div class="proof-author">
+                <div class="author-avatar">🚌</div>
+                <div>
+                    <div class="author-name">Nimal R.</div>
+                    <div class="author-detail">Bus Driver, Matara</div>
+                </div>
+            </div>
+        </div>
+        <div class="proof-card">
+            <div class="stars">★★★★★</div>
+            <p class="proof-text">"FE 20ml car ට දාගෙන යනවා. Month end ලොකු difference. Petrol 20%කට ආසන්නව save වෙනවා clearly."</p>
+            <div class="proof-author">
+                <div class="author-avatar">🚗</div>
+                <div>
+                    <div class="author-name">Kamal S.</div>
+                    <div class="author-detail">Three-Wheeler Owner, Tangalle</div>
+                </div>
+            </div>
+        </div>
+        <div class="proof-card">
+            <div class="stars">★★★★☆</div>
+            <p class="proof-text">"Delivery super fast ආවා. Products genuine. WhatsApp order process ලේසි. Island wide delivery තිබෙනවා — true."</p>
+            <div class="proof-author">
+                <div class="author-avatar">🚚</div>
+                <div>
+                    <div class="author-name">Suresh M.</div>
+                    <div class="author-detail">Lorry Owner, Hambantota</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- APPROVALS -->
+<section id="approvals">
+    <div class="section-label">විශ්වාසය සහ අනුමැතිය</div>
+    <div class="section-title" style="color:white;">ශ්‍රී ලංකාවේ <span>ප්‍රමුඛතම ආයතන</span> රැසක අනුමැතිය</div>
+    <div class="card-grid">
+        <div class="approval-card">
+            <img src="assets/images/emsol/photo_2019-01-08_14-52-14-1.jpg" alt="AA Ceylon Certificate" />
+            <h4>AA Ceylon අනුමැතිය</h4>
+            <p>Automobile Association of Ceylon මගින් පරීක්ෂා කර නිර්දේශ කර ඇත.</p>
+        </div>
+        <div class="approval-card">
+            <img src="assets/images/emsol/photo_2019-01-08_14-52-04.jpg" alt="SLTB Approval" />
+            <h4>ශ්‍රී ලංකා ගමනාගමන මණ්ඩලය</h4>
+            <p>ලංගම බස් රථ සඳහා සාර්ථකව පරීක්ෂා කර අනුමත කර ඇත.</p>
+        </div>
+        <div class="approval-card">
+            <img src="assets/images/emsol/photo_2019-01-08_14-52-20.jpg" alt="Emission Test" />
+            <h4>දුම් පරීක්ෂණ සහතිකය</h4>
+            <p>0.00 Opacity මට්ටමක් ලබාගත් ශ්‍රී ලංකාවේ හොඳම වාර්තාව.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ORDER CTA -->
+<section class="order-section" id="order">
+    <div class="order-box">
+        <h2>🛒 දැන්ම Order කරන්න</h2>
+        <p>WhatsApp ට message කරන්න — ඔබේ vehicle type සහ quantity කියන්නකෝ. Island wide delivery ලබා ගන්නට පුළුවන්.</p>
+        <div class="order-steps-mini">
+            <div class="mini-step"><span>1</span> Message කරන්න</div>
+            <div class="mini-step"><span>2</span> Confirm කරන්න</div>
+            <div class="mini-step"><span>3</span> Delivery ලැබෙයි</div>
+        </div>
+        <a href="https://wa.me/94722516924?text=🟢%20*EMSOL%20ඇණවුම*%0A%0Aහෙලෝ!%20EMSOL%20products%20ගැන%20විමසීමට%20අවශ්‍යයි.%0A%0Aඅවශ්‍ය%20product%3A%20(FSC%20/%20FE)%0Aප්‍රමාණය%3A%20(9ml%20/%2020ml%20/%2040ml%20/%20100ml)%0Aවාහනය%3A%20(ඔබේ%20vehicle%20type)" target="_blank" class="whatsapp-btn" id="main-order-btn">
+            <span class="whatsapp-icon">💬</span>
+            WhatsApp: 072 251 6924
+        </a>
+        <p class="delivery-note">📍 Island Wide Delivery | 📦 Genuine EMSOL Products | ✅ AA Ceylon Certified</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>රිය හුස්ම</h4>
+            <p>Eminent International EMSOL Products authorized dealer. Island Wide Delivery.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <a href="tel:+94722516924">📞 072 251 6924</a>
+            <a href="https://wa.me/94722516924" target="_blank">💬 WhatsApp Order</a>
+        </div>
+        <div class="footer-col">
+            <h4>Products</h4>
+            <a href="#products">EMSOL-FSC (Green)</a>
+            <a href="#products">EMSOL-FE (Blue)</a>
+            <p>Diesel · Petrol · Kerosene</p>
+        </div>
+        <div class="footer-col">
+            <h4>Links</h4>
+            <a href="index.html">🏠 මුල් පිටුව</a>
+            <a href="index.html#spare-parts">🔧 Spare Parts</a>
+            <a href="index.html#contact">📞 Contact</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 රිය හුස්ම | EMSOL Authorized Dealer | Made with ❤️ for Sri Lanka 🇱🇰</p>
+    </div>
+</footer>
+
+<script>
+    // Tab switching
+    function showTab(tab) {
+        document.querySelectorAll('.product-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.remove('active-green', 'active-blue');
+        });
+        document.getElementById('tab-' + tab).classList.add('active');
+        if (tab === 'fsc') {
+            document.getElementById('tab-btn-fsc').classList.add('active-green');
+        } else {
+            document.getElementById('tab-btn-fe').classList.add('active-blue');
+        }
+    }
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger-btn');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        hamburger.classList.toggle('active');
+        hamburger.setAttribute('aria-expanded', navMenu.classList.contains('active'));
+    });
+
+    // Close nav on link click
+    navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            hamburger.classList.remove('active');
+        });
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const header = document.getElementById('site-header');
+        if (window.scrollY > 50) {
+            header.style.background = 'rgba(15, 23, 42, 0.98)';
+        } else {
+            header.style.background = 'rgba(15, 23, 42, 0.92)';
+        }
+    });
+</script>
+</body>
+</html>

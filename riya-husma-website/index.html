@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="රිය හුස්ම - වාහන අමතර කොටස්, නඩත්තු මෘදුකාංග සහ විශේෂ උපාංග ඔන්ලයින් ඇණවුම් කරන්න. WhatsApp ඔස්සේ ඉක්මන් ඇණවුම් කිරීමේ පහසුකම." />
+  <meta name="keywords" content="රිය හුස්ම, EMSOL, vehicle spare parts, car parts Sri Lanka, vehicle maintenance software, car accessories" />
+  <meta name="author" content="Riya Husma - EMSOL" />
+
+  <!-- Open Graph for Facebook -->
+  <meta property="og:title" content="රිය හුස්ම | EMSOL - වාහන අමතර කොටස් & නඩත්තු" />
+  <meta property="og:description" content="ගුණාත්මක වාහන අමතර කොටස්, නඩත්තු මෘදුකාංග සහ විශේෂ උපාංග. WhatsApp ඔස්සේ ඉක්මනින් ඇණවුම් කරන්න!" />
+  <meta property="og:image" content="assets/images/hero.png" />
+  <meta property="og:url" content="https://your-github-username.github.io/riya-husma" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="si_LK" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="රිය හුස්ම | EMSOL" />
+  <meta name="twitter:description" content="වාහන අමතර කොටස් & නඩත්තු - WhatsApp ඔස්සේ ඇණවුම් කරන්න" />
+  <meta name="twitter:image" content="assets/images/hero.png" />
+
+  <title>රිය හුස්ම | EMSOL - Vehicle Parts & Maintenance Sri Lanka</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700;800&family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+  <a id="whatsapp-float" href="https://wa.me/94722516924?text=හෙලෝ%20රිය%20හුස්ම!%20මට%20ඇණවුමක්%20කිරීමට%20අවශ්‍යයි." target="_blank" class="whatsapp-float" aria-label="WhatsApp Order">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tooltip">WhatsApp ඇණවුම</span>
+  </a>
+
+  <!-- ===== ANNOUNCEMENT BAR ===== -->
+  <div id="announcement-bar" class="announcement-bar">
+    <div class="announcement-inner">
+      <span>🚗 නොමිලේ බෙදාහැරීම රු. 5000+ ඇණවුම් සඳහා</span>
+      <span class="sep">|</span>
+      <span>📦 ශ්‍රී ලංකාව පුරා බෙදාහැරීම</span>
+      <span class="sep">|</span>
+      <span>✅ 100% ගැරන්ටිකරණ ගුණාත්මකභාවය</span>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <img src="assets/images/logo.jpg" alt="Riya Husma Logo" class="logo-img" />
+        <div class="logo-text">
+          <span class="logo-sinhala">රිය හුස්ම</span>
+          <span class="logo-sub">EMSOL Automotive</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#home" class="nav-link active">මුල් පිටුව</a>
+        <a href="#spare-parts" class="nav-link">🔧 අමතර කොටස්</a>
+        <a href="emsol.html" class="nav-link" style="color:#00c853;font-weight:700;">🟢 EMSOL</a>
+        <a href="#accessories" class="nav-link">✨ උපාංග</a>
+        <a href="#software" class="nav-link">💻 මෘදුකාංග</a>
+        <a href="#how-to-order" class="nav-link">ඇණවුම් කරන්න</a>
+        <a href="#contact" class="nav-link">අප ගැන</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/94722516924?text=හෙලෝ!%20ඇණවුමක්%20කිරීමට%20අවශ්‍යයි." target="_blank" class="btn-order-now" id="nav-order-btn">
+          <i class="fab fa-whatsapp"></i> ඇණවුම් කරන්න
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <img src="assets/images/hero.png" alt="Vehicle Parts" class="hero-bg-img" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <img src="assets/images/emsol-tag.png" alt="EMSOL" class="badge-img" />
+        <span>EMSOL Certified</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="title-sinhala">රිය හුස්ම</span>
+        <span class="title-tagline">ඔබේ වාහනයේ හොඳම සගයා</span>
+      </h1>
+      <p class="hero-desc">
+        ගුණාත්මක වාහන අමතර කොටස්, නඩත්තු මෘදුකාංග සහ විශේෂ උපාංග<br/>
+        WhatsApp ඔස්සේ ඉක්මනින් ඇණවුම් කරන්න — ශ්‍රී ලංකාව පුරා බෙදාහැරීම
+      </p>
+      <div class="hero-buttons">
+        <a href="https://wa.me/94722516924?text=හෙලෝ%20රිය%20හුස්ම!%20ඇණවුමක්%20කිරීමට%20අවශ්‍යයි." target="_blank" class="btn-primary" id="hero-whatsapp-btn">
+          <i class="fab fa-whatsapp"></i> WhatsApp ඇණවුම
+        </a>
+        <a href="#spare-parts" class="btn-secondary" id="hero-browse-btn">
+          <i class="fas fa-th-large"></i> නිෂ්පාදන බලන්න
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">5000+</span>
+          <span class="stat-label">සතුටු ගනුදෙනුකරුවන්</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">1200+</span>
+          <span class="stat-label">නිෂ්පාදන</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">25+</span>
+          <span class="stat-label">දිස්ත්‍රික්ක</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ===== TRUST BADGES ===== -->
+  <section class="trust-section">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <i class="fas fa-shield-alt"></i>
+          <div>
+            <strong>100% ගැරන්ටිය</strong>
+            <span>සියලු නිෂ්පාදනවලට</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <i class="fab fa-whatsapp"></i>
+          <div>
+            <strong>WhatsApp ඇණවුම්</strong>
+            <span>ඉක්මන් හා සරල</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <i class="fas fa-truck"></i>
+          <div>
+            <strong>ඉක්මන් බෙදාහැරීම</strong>
+            <span>ශ්‍රී ලංකාව පුරා</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <i class="fas fa-headset"></i>
+          <div>
+            <strong>24/7 සහාය</strong>
+            <span>සැමවිටම ඔබ සමඟ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPARE PARTS SECTION ===== -->
+  <section id="spare-parts" class="products-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">🔧 Spare Parts</span>
+        <h2>වාහන අමතර කොටස්</h2>
+        <p>ඔබේ වාහනයට ගැලපෙන ගුණාත්මක කොටස් සොයාගන්න</p>
+      </div>
+
+      <div class="category-tabs" id="parts-tabs">
+        <button class="tab-btn active" data-tab="engine" id="tab-engine">එන්ජිම</button>
+        <button class="tab-btn" data-tab="brake" id="tab-brake">තිරිංග</button>
+        <button class="tab-btn" data-tab="filter" id="tab-filter">පෙරහන්</button>
+        <button class="tab-btn" data-tab="electrical" id="tab-electrical">විදුලි</button>
+        <button class="tab-btn" data-tab="body" id="tab-body">බාහිර</button>
+      </div>
+
+      <div class="products-grid" id="parts-grid">
+        <!-- Engine Parts (EMSOL Additives) -->
+        <div class="product-card" data-category="engine">
+          <div class="product-img-wrap">
+            <img src="assets/images/spareparts.png" alt="EMSOL Fuel System Cleaner" loading="lazy" />
+            <span class="product-badge hot">HOT</span>
+          </div>
+          <div class="product-info">
+            <h3>EMSOL Fuel System Cleaner & Booster</h3>
+            <p>එන්ජිමේ කාර්යක්ෂමතාව වැඩි කරයි, ශබ්දය අඩු කරයි, ඉන්ජෙක්ටර් පිරිසිදු කර ආරක්ෂා කරයි.</p>
+            <div class="product-footer">
+              <span class="price">100ml</span>
+              <a href="https://wa.me/94722516924?text=🔧%20*Spare%20Parts%20ඇණවුම*%0A%0Aනිෂ්පාදනය%3A%20EMSOL%20Fuel%20System%20Cleaner%20%26%20Booster%20(100ml)%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="btn-order" id="order-cleaner">
+                <i class="fab fa-whatsapp"></i> ඇණවුම
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="engine">
+          <div class="product-img-wrap">
+            <img src="assets/images/spareparts.png" alt="EMSOL Fuel Economizer" loading="lazy" />
+            <span class="product-badge new">නව</span>
+          </div>
+          <div class="product-info">
+            <h3>EMSOL Fuel Economizer</h3>
+            <p>ඔබේ ඉන්ධන වියදම 20-25% කින් අඩු කරගන්න. ඉන්ධන හිඟයට සහ මිල ඉහළ යාමට හොඳම විසඳුම.</p>
+            <div class="product-footer">
+              <span class="price">40ml / 100ml</span>
+              <a href="https://wa.me/94722516924?text=🔧%20*Spare%20Parts%20ඇණවුම*%0A%0Aනිෂ්පාදනය%3A%20EMSOL%20Fuel%20Economizer%0Aප්‍රමාණය%3A%20(40ml%20/%20100ml)%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="btn-order" id="order-economizer">
+                <i class="fab fa-whatsapp"></i> ඇණවුම
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="engine">
+          <div class="product-img-wrap">
+            <img src="assets/images/spareparts.png" alt="EMSOL Small Pack" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <h3>EMSOL (9ml / 20ml Pack)</h3>
+            <p>1ml පහසුයි: 1ml ක් ඩීසල්/පෙට්‍රල් ලීටරයකට. එන්ජිම 'සුපිරි' ලීටරයකට රු. 14/- ක් පමණයි!</p>
+            <div class="product-footer">
+              <span class="price">9ml / 20ml</span>
+              <a href="https://wa.me/94722516924?text=🔧%20*Spare%20Parts%20ඇණවුම*%0A%0Aනිෂ්පාදනය%3A%20EMSOL%20Small%20Pack%20(9ml%20/%2020ml)%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="btn-order" id="order-smallpack">
+                <i class="fab fa-whatsapp"></i> ඇණවුම
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="filter">
+          <div class="product-img-wrap">
+            <img src="assets/images/spareparts.png" alt="Air Filter" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <h3>Air Filter</h3>
+            <p>ශ්වාස ගැනීමේ ලෙස - ඔබේ එන්ජිමට පිරිසිදු වාතය</p>
+            <div class="product-footer">
+              <span class="price">රු. 1,200 ~</span>
+              <a href="https://wa.me/94722516924?text=🔧%20*Spare%20Part%20ඇණවුම*%0A%0Aකොටස%3A%20Air%20Filter%0Aවාහනය%3A%20(Model%20සඳහන්%20කරන්න)%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="btn-order" id="order-airfilter">
+                <i class="fab fa-whatsapp"></i> ඇණවුම
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="electrical">
+          <div class="product-img-wrap">
+            <img src="assets/images/spareparts.png" alt="Battery" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <h3>Car Battery</h3>
+            <p>ශක්තිමත් AGM Battery - විශ්වාසදායක ආරම්භය</p>
+            <div class="product-footer">
+              <span class="price">රු. 18,500 ~</span>
+              <a href="https://wa.me/94722516924?text=🔧%20*Spare%20Part%20ඇණවුම*%0A%0Aකොටස%3A%20Car%20Battery%0Aවාහනය%3A%20(Model%20සඳහන්%20කරන්න)%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="btn-order" id="order-battery">
+                <i class="fab fa-whatsapp"></i> ඇණවුම
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="body">
+          <div class="product-img-wrap">
+            <img src="assets/images/spareparts.png" alt="Wiper Blades" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <h3>Wiper Blades</h3>
+            <p>Premium Beam Wiper - වැස්ස නොතකා පැහැදිලි දර්ශනය</p>
+            <div class="product-footer">
+              <span class="price">රු. 1,800 ~</span>
+              <a href="https://wa.me/94722516924?text=🔧%20*Spare%20Part%20ඇණවුම*%0A%0Aකොටස%3A%20Wiper%20Blades%0Aවාහනය%3A%20(Model%20සඳහන්%20කරන්න)%0A%0Aදැනුවත්%20කරන්නද%3F" target="_blank" class="btn-order" id="order-wiper">
+                <i class="fab fa-whatsapp"></i> ඇණවුම
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-cta">
+        <p>වැඩිදුර නිෂ්පාදන සඳහා WhatsApp හරහා අප හා සම්බන්ධ වන්න</p>
+        <a href="https://wa.me/94722516924?text=ඔබේ%20සියලු%20නිෂ්පාදන%20ලැයිස්තුව%20ලබාගැනීමට%20අවශ්‍යයි" target="_blank" class="btn-primary" id="all-parts-btn">
+          <i class="fab fa-whatsapp"></i> සියලු නිෂ්පාදන ගැන විමසන්න
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACCESSORIES SECTION ===== -->
+  <section id="accessories" class="accessories-section">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-badge">✨ Special</span>
+        <h2>විශේෂ උපාංග</h2>
+        <p>ඔබේ වාහනය සාරාංශ කරන්නෙ විශේෂ උපාංගවලින්</p>
+      </div>
+
+      <div class="accessories-showcase">
+        <div class="acc-image-panel">
+          <img src="assets/images/accessories.png" alt="Car Accessories" class="acc-main-img" />
+          <div class="acc-glow"></div>
+        </div>
+        <div class="acc-products">
+          <div class="acc-card" id="acc-dashcam">
+            <div class="acc-icon"><i class="fas fa-video"></i></div>
+            <div class="acc-info">
+              <h3>Dash Camera</h3>
+              <p>4K Recording | Night Vision | GPS Tracking</p>
+              <span class="acc-price">රු. 8,500 ~</span>
+            </div>
+            <a href="https://wa.me/94722516924?text=Dash%20Camera%20ඇණවුමක්%20කිරීමට%20අවශ්‍යයි" target="_blank" class="acc-order-btn">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+
+          <div class="acc-card" id="acc-led">
+            <div class="acc-icon"><i class="fas fa-lightbulb"></i></div>
+            <div class="acc-info">
+              <h3>LED Light Strips</h3>
+              <p>RGB Ambient Lighting | App Control | Waterproof</p>
+              <span class="acc-price">රු. 2,200 ~</span>
+            </div>
+            <a href="https://wa.me/94722516924?text=LED%20Light%20Strips%20ඇණවුමක්%20කිරීමට%20අවශ්‍යයි" target="_blank" class="acc-order-btn">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+
+          <div class="acc-card" id="acc-perfume">
+            <div class="acc-icon"><i class="fas fa-spray-can"></i></div>
+            <div class="acc-info">
+              <h3>Car Perfume</h3>
+              <p>Premium Fragrance | 60 Days Long Lasting</p>
+              <span class="acc-price">රු. 950 ~</span>
+            </div>
+            <a href="https://wa.me/94722516924?text=Car%20Perfume%20ඇණවුමක්%20කිරීමට%20අවශ්‍යයි" target="_blank" class="acc-order-btn">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+
+          <div class="acc-card" id="acc-holder">
+            <div class="acc-icon"><i class="fas fa-mobile-alt"></i></div>
+            <div class="acc-info">
+              <h3>Phone Holder + Charger</h3>
+              <p>15W Wireless Charging | 360° Rotation</p>
+              <span class="acc-price">රු. 3,400 ~</span>
+            </div>
+            <a href="https://wa.me/94722516924?text=Phone%20Holder%20ඇණවුමක්%20කිරීමට%20අවශ්‍යයි" target="_blank" class="acc-order-btn">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+
+          <div class="acc-card" id="acc-seat">
+            <div class="acc-icon"><i class="fas fa-chair"></i></div>
+            <div class="acc-info">
+              <h3>Seat Cover Set</h3>
+              <p>Premium Leather | Universal Fit | Full Set</p>
+              <span class="acc-price">රු. 12,000 ~</span>
+            </div>
+            <a href="https://wa.me/94722516924?text=Seat%20Covers%20ඇණවුමක්%20කිරීමට%20අවශ්‍යයි" target="_blank" class="acc-order-btn">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+
+          <div class="acc-card" id="acc-mat">
+            <div class="acc-icon"><i class="fas fa-grip-lines"></i></div>
+            <div class="acc-info">
+              <h3>3D Floor Mats</h3>
+              <p>Custom Fit | Easy Clean | All Weather</p>
+              <span class="acc-price">රු. 5,500 ~</span>
+            </div>
+            <a href="https://wa.me/94722516924?text=Floor%20Mats%20ඇණවුමක්%20කිරීමට%20අවශ්‍යයි" target="_blank" class="acc-order-btn">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOFTWARE SECTION ===== -->
+  <section id="software" class="software-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">💻 Software</span>
+        <h2>වාහන නඩත්තු මෘදුකාංග</h2>
+        <p>EMSOL විසින් නිර්මාණය කරන ලද ශ්‍රී ලංකාවේ ප්‍රථම වාහන නඩත්තු ප්‍රතිඵල</p>
+      </div>
+
+      <div class="software-showcase">
+        <div class="software-img-wrap">
+          <img src="assets/images/software.png" alt="EMSOL Vehicle Maintenance Software" class="software-main-img" />
+          <img src="assets/images/dashboard.png" alt="Software Dashboard" class="software-overlay-img" />
+        </div>
+
+        <div class="software-details">
+          <div class="sw-feature-list">
+            <div class="sw-feature">
+              <i class="fas fa-bell"></i>
+              <div>
+                <h4>සේවා හකු ඇඟවීම</h4>
+                <p>Oil, Filter, Tyre රේඛා කල් ඇඟවීම් ස්වයංක්‍රීයව</p>
+              </div>
+            </div>
+            <div class="sw-feature">
+              <i class="fas fa-chart-line"></i>
+              <div>
+                <h4>වියදම් ලේඛනය</h4>
+                <p>සෑම රිපෙයාර් වියදමක්ම ලේඛනගත කරන්න</p>
+              </div>
+            </div>
+            <div class="sw-feature">
+              <i class="fas fa-history"></i>
+              <div>
+                <h4>සේවා ඉතිහාසය</h4>
+                <p>සම්පූර්ණ වාහන ඉතිහාස ගොනුව</p>
+              </div>
+            </div>
+            <div class="sw-feature">
+              <i class="fas fa-gas-pump"></i>
+              <div>
+                <h4>ඉන්ධන ප්‍රශස්තතාව</h4>
+                <p>ඉන්ධන වියදම හා කිලෝමීටර් ලේඛනය</p>
+              </div>
+            </div>
+            <div class="sw-feature">
+              <i class="fas fa-mobile-alt"></i>
+              <div>
+                <h4>Android & iOS App</h4>
+                <p>ඔබේ smartphone හරහා ඕනෑම තැනින් ගමනාගමනය</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sw-plans">
+            <div class="sw-plan free">
+              <h4>නොමිලේ</h4>
+              <p class="sw-plan-price">රු. 0</p>
+              <ul>
+                <li><i class="fas fa-check"></i> 1 වාහනය</li>
+                <li><i class="fas fa-check"></i> මූලික ඇඟවීම්</li>
+                <li><i class="fas fa-times"></i> Reports</li>
+              </ul>
+              <a href="https://wa.me/94722516924?text=නොමිලේ%20Software%20download%20කිරීමට%20අවශ්‍යයි" target="_blank" class="btn-outline" id="sw-free-btn">Download</a>
+            </div>
+            <div class="sw-plan pro featured">
+              <div class="plan-badge">BEST</div>
+              <h4>Pro</h4>
+              <p class="sw-plan-price">රු. 1,500 <small>/year</small></p>
+              <ul>
+                <li><i class="fas fa-check"></i> 5 වාහන</li>
+                <li><i class="fas fa-check"></i> සම්පූර්ණ Reports</li>
+                <li><i class="fas fa-check"></i> Cloud Backup</li>
+                <li><i class="fas fa-check"></i> Priority Support</li>
+              </ul>
+              <a href="https://wa.me/94722516924?text=Pro%20Software%20ගැනීමට%20අවශ්‍යයි" target="_blank" class="btn-primary" id="sw-pro-btn">
+                <i class="fab fa-whatsapp"></i> ලබා ගන්න
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW TO ORDER ===== -->
+  <section id="how-to-order" class="how-order-section">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-badge">📱 Order</span>
+        <h2>ඇණවුම් කරන ආකාරය</h2>
+        <p>WhatsApp ඔස්සේ ඉතාමත් සරලව ඇණවුම් කරන්න</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon"><i class="fas fa-search"></i></div>
+          <h3>නිෂ්පාදනය තෝරන්න</h3>
+          <p>ඔබට අවශ්‍ය කොටස් හෝ උපාංගය වෙබ් අඩවියෙන් සොයාගන්න</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon"><i class="fab fa-whatsapp"></i></div>
+          <h3>WhatsApp හරහා ඇණවුම</h3>
+          <p>"ඇණවුම" බොත්තම ක්ලික් කර WhatsApp හරහා සම්බන්ධ වන්න</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+          <h3>ගෙවීම</h3>
+          <p>Bank Transfer / Cash on Delivery / Online Payment - ඔබට ගැලපෙන ක්‍රමයෙන්</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-icon"><i class="fas fa-truck"></i></div>
+          <h3>ඔබ දොරකඩට</h3>
+          <p>ඔබේ ලිපිනයට ඉක්මන් බෙදාහැරීම - 1-3 ව්‍යාපාරික දින</p>
+        </div>
+      </div>
+
+      <div class="order-cta">
+        <a href="https://wa.me/94722516924?text=හෙලෝ!%20ඇණවුමක්%20කිරීමට%20අවශ්‍යයි." target="_blank" class="btn-wa-big" id="main-order-btn">
+          <i class="fab fa-whatsapp"></i>
+          <div>
+            <span>දැන්ම ඇණවුම් කරන්න</span>
+            <small>WhatsApp: 072 251 6924</small>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOCIAL PROOF / GALLERY ===== -->
+  <section class="gallery-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">📸 Gallery</span>
+        <h2>අපගේ නිෂ්පාදන</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item g-wide">
+          <img src="assets/images/hero.png" alt="Vehicle Parts" loading="lazy" />
+          <div class="gallery-overlay"><span>Spare Parts</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/accessories.png" alt="Accessories" loading="lazy" />
+          <div class="gallery-overlay"><span>Accessories</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/software.png" alt="Software" loading="lazy" />
+          <div class="gallery-overlay"><span>Software</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/spareparts.png" alt="Spare Parts" loading="lazy" />
+          <div class="gallery-overlay"><span>Quality Parts</span></div>
+        </div>
+        <div class="gallery-item g-wide">
+          <img src="assets/images/dashboard.png" alt="Dashboard" loading="lazy" />
+          <div class="gallery-overlay"><span>EMSOL Dashboard</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOCIAL MEDIA SECTION ===== -->
+  <section class="social-section">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-badge">🌐 Follow Us</span>
+        <h2>සමාජ මාධ්‍ය හරහා අප සොයා ගන්න</h2>
+        <p>නව නිෂ්පාදන, ප්‍රවර්ධන සහ ඉඟි සඳහා follow කරන්න</p>
+      </div>
+
+      <div class="social-cards">
+        <a href="https://www.facebook.com/YOUR_FB_PAGE" target="_blank" class="social-card facebook" id="social-fb">
+          <div class="social-card-inner">
+            <i class="fab fa-facebook-f"></i>
+            <div class="social-info">
+              <h3>Facebook</h3>
+              <p>නවතම දීලා සහ ප්‍රවර්ධන</p>
+              <span>Like & Follow →</span>
+            </div>
+          </div>
+          <div class="social-bg-icon"><i class="fab fa-facebook-f"></i></div>
+        </a>
+
+        <a href="https://www.tiktok.com/@YOUR_TIKTOK" target="_blank" class="social-card tiktok" id="social-tiktok">
+          <div class="social-card-inner">
+            <i class="fab fa-tiktok"></i>
+            <div class="social-info">
+              <h3>TikTok</h3>
+              <p>වාහන ඉඟි හා tricks video</p>
+              <span>Follow & Watch →</span>
+            </div>
+          </div>
+          <div class="social-bg-icon"><i class="fab fa-tiktok"></i></div>
+        </a>
+
+        <a href="https://wa.me/94722516924" target="_blank" class="social-card whatsapp" id="social-wa">
+          <div class="social-card-inner">
+            <i class="fab fa-whatsapp"></i>
+            <div class="social-info">
+              <h3>WhatsApp</h3>
+              <p>ඍජු ඇණවුම් හා සහාය</p>
+              <span>Message Us →</span>
+            </div>
+          </div>
+          <div class="social-bg-icon"><i class="fab fa-whatsapp"></i></div>
+        </a>
+
+        <a href="https://www.youtube.com/@YOUR_YOUTUBE" target="_blank" class="social-card youtube" id="social-yt">
+          <div class="social-card-inner">
+            <i class="fab fa-youtube"></i>
+            <div class="social-info">
+              <h3>YouTube</h3>
+              <p>DIY Tutorials & Reviews</p>
+              <span>Subscribe →</span>
+            </div>
+          </div>
+          <div class="social-bg-icon"><i class="fab fa-youtube"></i></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">⭐ Reviews</span>
+        <h2>ගනුදෙනුකරුවන් කියන්නේ</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"රිය හුස්ම හරහා brake pads ගත්තා. ගුණාත්මකභාවය අනෙක් shop වලට වඩා ඉහළ. WhatsApp ordering ඉතාම convenient!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">K</div>
+            <div><strong>Kasun P.</strong><span>කොළඹ</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card featured">
+          <div class="stars">★★★★★</div>
+          <p>"EMSOL software use කරලා දැන් ඔයාලාගේ service reminders නිසා oil change miss කරන්නේ නෑ. App eka super 👌"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">S</div>
+            <div><strong>Samantha R.</strong><span>කළුතර</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"දෙවතාවක් order කළා. ඉක්මන් delivery, genuine parts. ඉදිරියේදී ත් රිය හුස්ම from only!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">A</div>
+            <div><strong>Amara N.</strong><span>ගම්පහ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>අප හා සම්බන්ධ වන්න</h2>
+          <p>ඕනෑම ප්‍රශ්නයකට, ඇණවුමකට හෝ විමසීමකට</p>
+          <div class="contact-items">
+            <a href="https://wa.me/94722516924" target="_blank" class="contact-item" id="contact-wa">
+              <i class="fab fa-whatsapp"></i>
+              <div><strong>WhatsApp</strong><span>072 251 6924</span></div>
+            </a>
+            <a href="tel:+94722516924" class="contact-item" id="contact-phone">
+              <i class="fas fa-phone"></i>
+              <div><strong>දුරකථනය</strong><span>072 251 6924</span></div>
+            </a>
+            <a href="mailto:info@riyahusma.lk" class="contact-item" id="contact-email">
+              <i class="fas fa-envelope"></i>
+              <div><strong>Email</strong><span>info@riyahusma.lk</span></div>
+            </a>
+            <div class="contact-item" id="contact-hours">
+              <i class="fas fa-clock"></i>
+              <div><strong>කාර්යාල වේලාව</strong><span>සදා - සිකු: 8am - 7pm</span></div>
+            </div>
+          </div>
+          <div class="contact-social">
+            <a href="https://www.facebook.com/YOUR_FB_PAGE" target="_blank" class="cs-btn fb" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.tiktok.com/@YOUR_TIKTOK" target="_blank" class="cs-btn tt" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://wa.me/94722516924" target="_blank" class="cs-btn wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.youtube.com/@YOUR_YOUTUBE" target="_blank" class="cs-btn yt" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="quick-order-form">
+          <h3>ඉක්මන් ඇණවුම් පෝරමය</h3>
+          <form id="quick-order-form" onsubmit="sendWhatsAppOrder(event)">
+            <div class="form-group">
+              <label for="customer-name">ඔබගේ නම</label>
+              <input type="text" id="customer-name" placeholder="e.g. Kasun Perera" required />
+            </div>
+            <div class="form-group">
+              <label for="customer-phone">දුරකථන අංකය</label>
+              <input type="tel" id="customer-phone" placeholder="+94 77 XXX XXXX" required />
+            </div>
+            <div class="form-group">
+              <label for="product-name">අවශ්‍ය නිෂ්පාදනය</label>
+              <input type="text" id="product-name" placeholder="e.g. Air Filter - Toyota Aqua" required />
+            </div>
+            <div class="form-group">
+              <label for="vehicle-model">වාහනයේ Model</label>
+              <input type="text" id="vehicle-model" placeholder="e.g. Toyota Aqua 2015" />
+            </div>
+            <div class="form-group">
+              <label for="delivery-city">නගරය / ප්‍රදේශය</label>
+              <input type="text" id="delivery-city" placeholder="e.g. Colombo 5" />
+            </div>
+            <button type="submit" class="btn-submit-order" id="submit-order-btn">
+              <i class="fab fa-whatsapp"></i> WhatsApp ඔස්සේ ඇණවුම යවන්න
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="assets/images/logo.jpg" alt="Riya Husma" />
+            <div>
+              <span class="footer-logo-si">රිය හුස්ම</span>
+              <span class="footer-logo-en">EMSOL Automotive</span>
+            </div>
+          </div>
+          <p>ශ්‍රී ලංකාවේ විශ්වාසදායක වාහන නිෂ්පාදන සපයන්නා. ගුණාත්මකභාවය, ක්ෂිප්‍රතාව, සහ සේවාව.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/YOUR_FB_PAGE" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.tiktok.com/@YOUR_TIKTOK" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://wa.me/94722516924" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.youtube.com/@YOUR_YOUTUBE" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>ඉක්මන් සබැඳි</h4>
+          <ul>
+            <li><a href="#home">මුල් පිටුව</a></li>
+            <li><a href="#spare-parts">අමතර කොටස්</a></li>
+            <li><a href="#accessories">විශේෂ උපාංග</a></li>
+            <li><a href="#software">නඩත්තු මෘදුකාංග</a></li>
+            <li><a href="#how-to-order">ඇණවුම් ක්‍රමය</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>නිෂ්පාදන</h4>
+          <ul>
+            <li><a href="#spare-parts">Engine Parts</a></li>
+            <li><a href="#spare-parts">Brake System</a></li>
+            <li><a href="#spare-parts">Filters</a></li>
+            <li><a href="#spare-parts">Electrical</a></li>
+            <li><a href="#accessories">Special Accessories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact-info">
+          <h4>සම්බන්ධ වන්න</h4>
+          <p><i class="fab fa-whatsapp"></i> 072 251 6924</p>
+          <p><i class="fas fa-envelope"></i> info@riyahusma.lk</p>
+          <p><i class="fas fa-clock"></i> සදා - සිකු: 8am - 7pm</p>
+          <a href="https://wa.me/94722516924?text=හෙලෝ%20රිය%20හුස්ම!" target="_blank" class="footer-wa-btn">
+            <i class="fab fa-whatsapp"></i> Chat කරන්න
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 රිය හුස්ම | EMSOL Automotive. සියලු හිමිකම් ඇවිරිණි.</p>
+        <p>Made with ❤️ for Sri Lanka 🇱🇰</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JS -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
